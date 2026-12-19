@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e11">
+<title>归潮 · 放映室</title>
+<style>
+:root{--ink:#f3eade;--shell:#0a0e11;--muted:#a3acb3;--metal:#e7ba79;--line:rgba(199,215,227,.16);--serif:STZhongsong,"Noto Serif CJK SC",SimSun,serif;--sans:"Microsoft YaHei UI","PingFang SC",sans-serif;--latin:"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding:16px;scrollbar-color:#52616c var(--shell);background:var(--shell)}
+body{margin:0;font:14px/1.5 var(--sans);color:var(--ink);background:radial-gradient(ellipse 56% 29% at 70% 21%,#18232d 0%,transparent 100%)}
+main,header,footer{width:min(1560px,92vw,calc((100svh - 142px)*2.353));margin:auto}
+a,button,select{color:inherit;font:inherit;text-decoration:none;cursor:pointer;transition:color .2s,background-color .2s}
+button{padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center}
+a:hover,button:hover{color:#fed596}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--metal);outline-offset:5px}
+svg{display:block;flex-shrink:0}
+header,nav,.brand,.controls,.inline,.heading,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:78px}
+.brand{gap:16px}
+.brand strong{font:22px var(--serif);letter-spacing:.23em;margin-right:-.23em}
+.brand svg{width:37px;color:var(--metal)}
+.brand i{font:11px var(--latin);letter-spacing:.21em;padding-left:19px;border-left:1px solid var(--line);color:#e6d9c8}
+nav{gap:27px;font-size:13px;letter-spacing:.1em;color:#d4d7d9}
+nav .active{color:var(--metal)}
+#stage{position:relative;aspect-ratio:40/17;overflow:hidden;background:#010305;box-shadow:0 18px 60px #0003}
+video{width:100%;height:100%;display:block;background:black;object-fit:contain;outline-offset:-3px}
+video::cue{font:normal clamp(13px,2.08vw,37px)/1.38 STZhongsong,"Noto Serif CJK SC","Songti SC",SimSun,serif;color:#fff3dc;background:transparent;text-shadow:-1px 0 2px #13100dcc,0 1px 2px #090f16,1px 1px 3px #090d10,0 3px 9px #090d10e8}
+video::cue(:lang(en)){font-family:Georgia,"Times New Roman",serif;color:#fff6e4}
+video:fullscreen::cue{font-size:clamp(16px,2.25vw,70px)}
+.cover{display:flex;position:absolute;inset:0;align-items:center;background:linear-gradient(90deg,#000a,transparent 53%),linear-gradient(0deg,#03060961,transparent 22%);color:#fff4dc}
+.lock{width:39%;display:flex;flex-direction:column;align-items:center;text-align:center;text-shadow:0 3px 16px #0009;transform:translateY(-3%)}
+.lock .pre{font:clamp(9px,.68vw,12px) var(--sans);letter-spacing:.45em;text-indent:.45em;color:#ffdeb2}
+.lock h1{width:49%;margin:5% 0 0;line-height:0}
+.lock h1 img{width:100%;display:block;filter:brightness(1.48) saturate(.55) drop-shadow(0 4px 15px #0008)}
+.lock .latin{font:clamp(10px,.99vw,17px) var(--latin);letter-spacing:.29em;text-indent:.29em}
+#play{gap:13px;border:1px solid #ffe3bb99;background:#11141957;color:var(--ink);height:46px;padding:0 26px;margin-top:clamp(20px,3vw,53px);font:14px var(--sans);letter-spacing:.18em;border-radius:40px;backdrop-filter:blur(12px)}
+#play:hover{color:#100e0c;background:#fbe5c1}
+#play svg{width:12px}
+#cover[hidden],#fallback[hidden],#behind[hidden]{display:none}
+#fallback{position:absolute;inset:0;padding:30px;display:grid;place-content:center;gap:12px;background:#111d26e8;text-align:center}
+#fallback a{color:var(--metal)}
+.controls{position:relative;padding:0 1px;gap:18px;height:66px;border-bottom:1px solid var(--line)}
+.inline{gap:20px}
+.controls .now{font-family:var(--serif);font-size:18px;letter-spacing:.1em}
+.index{font:12px Consolas,monospace;letter-spacing:.06em;color:var(--metal)}
+#stamp{font:13px Consolas,monospace;color:var(--muted)}
+.sep{width:1px;height:16px;background:var(--line)}
+.controls label{display:flex;align-items:center;gap:8px;color:#bfc8cf;font-size:13px}
+select{appearance:none;background:#0000;border:1px solid transparent;letter-spacing:.03em;color:#eff4f8;padding:9px 15px 9px 0;border-radius:0;min-height:40px}
+option{background:#111820;color:var(--ink)}
+.select{position:relative}
+.select:after{content:"";pointer-events:none;position:absolute;width:5px;height:5px;top:45%;right:2px;border:1px solid #adb7bd;border-top:0;border-left:0;transform:rotate(45deg) translateY(-25%)}
+.icon{color:#d0d6db;min-width:26px;height:42px;}
+.icon svg{width:19px}
+.pres{display:grid;grid-template-columns:1fr auto;align-items:center;padding:40px 0 54px;gap:24px}
+.pres p{font:clamp(17px,1.59vw,26px)/1.8 var(--serif);letter-spacing:.04em;margin:0}
+.tech{font:12px/2.4 var(--sans);letter-spacing:.13em;color:var(--muted)}
+.badge{border:1px solid #abbac677;padding:2px 5px 2px 6px;color:#d0d8de;font:12px Arial;letter-spacing:.12em;margin-right:9px}
+.textlink{display:inline-flex;gap:8px;align-items:center;color:var(--metal);font-size:13px;letter-spacing:.12em}
+.textlink svg{width:15px}
+.heading{margin:0 0 21px;scroll-margin-top:24px}
+h2{font:24px var(--serif);letter-spacing:.1em;margin:0}
+h2 small{font:11px var(--latin);letter-spacing:.21em;color:#aeafb0;margin-left:19px}
+.heading span{font:12px var(--sans);letter-spacing:.11em;color:var(--muted)}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 15px}
+.shot{min-width:0}
+.shot .jump{display:block;text-align:left;width:100%;position:relative;line-height:0;box-shadow:0 4px 16px #0003}
+.shot .still{display:block;overflow:hidden;background:#15212a;aspect-ratio:40/17}
+.shot .jump img{width:100%;height:auto;object-fit:cover;transition:transform .45s ease,filter .3s}
+.shot .jump:hover img{transform:scale(1.055);filter:brightness(1.12)}
+.shot.on .jump:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--metal);pointer-events:none}
+.shot .time{position:absolute;bottom:0;right:0;padding:5px 7px;font:11px Consolas,monospace;color:#f6f8f9;background:#040606ad;letter-spacing:.02em}
+.row{display:flex;gap:11px;align-items:center;padding:9px 1px 0}
+.num{color:#8b999f;font:11px Consolas,monospace}
+.name{font-size:14px;color:#e1dfda;letter-spacing:.12em}
+.shot.on .num,.shot.on .name{color:var(--metal)}
+.photo{font:10px/1.6 Consolas,monospace;color:#a3adb5;letter-spacing:.04em;margin-left:auto}
+.photo:hover{color:var(--metal)}
+#art{margin:70px 0 66px}
+.witness{margin-top:52px}
+#modes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:0 0 15px}
+#modes button{min-height:40px;background:#bccad108;letter-spacing:.12em;color:#c6cdd1;border-bottom:1px solid var(--line);padding-left:.12em}
+#modes button:hover{color:var(--ink);background:#bccad116}
+#modes button[aria-pressed=true]{color:var(--metal);background:#e7ba7915;border-color:var(--metal)}
+#modes button:focus-visible{outline-offset:0}
+@media(max-width:800px){#modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-bottom:12px}#modes button{font-size:13px;letter-spacing:.04em;min-height:39px}}
+#tide{position:relative;aspect-ratio:40/17;margin:0;overflow:hidden;isolation:isolate;background:#111d25;--divide:48%}
+#tide img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;pointer-events:none;user-select:none}
+#oldport{clip-path:inset(0 calc(100% - var(--divide)) 0 0)}
+#tide .handle{position:absolute;top:0;bottom:0;left:var(--divide);width:2px;transform:translateX(-1px);background:#fff1ce;pointer-events:none;box-shadow:0 0 6px #03050577}
+#tide .handle:after{position:absolute;content:'‹　›';top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#0c131999;backdrop-filter:blur(5px);color:#fff4dd;width:52px;height:52px;display:grid;place-content:center;border:1px solid #fff4db;font:20px/1 var(--serif);white-space:nowrap}
+#tide input{position:absolute;inset:0;height:100%;width:100%;cursor:ew-resize;opacity:0;margin:0;appearance:none;touch-action:pan-y}
+#tide input::-webkit-slider-thumb{appearance:none;width:2px;height:100vh}
+#tide input::-moz-range-thumb{width:2px;height:100vh}
+#tide:focus-within{outline:2px solid var(--metal);outline-offset:4px}
+.plateLinks{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--metal);font-size:13px;letter-spacing:.09em}
+.plateLinks button{padding:4px 0;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.plateLinks button:hover{color:var(--ink)}
+@media(max-width:740px){.witness{margin-top:32px}.witness .heading{margin-bottom:14px}.witness .heading h2{font-size:17px}.witness .heading span{max-width:46%;text-align:right}#tide .handle:after{font-size:14px;width:36px;height:36px}.plateLinks{letter-spacing:0;font-size:12px}}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.strip figure{margin:0}
+.strip img{width:100%;display:block;aspect-ratio:40/17;object-fit:cover}
+figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:15px;font-size:15px;letter-spacing:.08em}
+figcaption small{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.line{font:17px/1.91 var(--serif);letter-spacing:.03em;max-width:60em;color:#d4d9dc;margin:28px 0 23px}
+footer{gap:22px;flex-wrap:wrap;color:var(--muted);border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px}
+footer .inline{flex-wrap:wrap;gap:10px 23px}
+footer .return{color:var(--ink)}
+@media(max-width:990px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pres{padding:28px 0 40px}.controls .now{font-size:16px}.inline{gap:12px}#play{height:40px;padding:0 19px;font-size:13px}.brand i{display:none}h2{font-size:21px}}
+@media(max-width:740px),(max-height:480px){
+ main,header,footer{width:92vw}header{height:62px}.brand{gap:9px}.brand strong{font-size:19px}.brand svg{width:32px}nav{gap:16px;font-size:12px}.controls{height:auto;min-height:54px;gap:9px;flex-wrap:wrap}
+ .controls .inline{gap:11px}.controls .now{font-size:14px}.index{font-size:11px}#stamp,.controls label span,.controls .sep,.lock .pre{display:none}
+ #stage{margin:0 -4vw}.lock{width:42%}.lock h1{width:58%;margin:0}.lock .latin{font-size:1.7vw;letter-spacing:.18em}#play{font-size:11px;padding:0 12px;gap:6px;height:32px;margin-top:14px}#play svg{width:9px}
+ .pres{display:block;padding:21px 0 30px}.pres .textlink{margin-top:16px}.pres p{font-size:16px}.tech{font-size:11px;letter-spacing:.05em}.badge{font-size:10px}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}h2 small{display:none}.heading span{font-size:11px;letter-spacing:0}.shot .time{font-size:10px;padding:3px 5px}
+ .strip{grid-template-columns:1fr}.line{font-size:16px}.row{gap:6px}.num{font-size:10px}.name{font-size:13px}#art{margin:46px 0}.icon{min-width:24px}select{font-size:12px}.photo{font-size:10px}
+}
+@media(max-width:360px){nav .active{display:none}.controls .index{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+<header id="top">
+  <a class="brand" href="#top" aria-label="归潮 · 回到顶部">
+    <svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="28" cy="28" r="25"/><path d="M21.5 27A9 9 0 1 1 34.5 27 M11 33 Q15.25 30 19.5 33 T28 33 T36.5 33 T45 33 M11 38.5 Q15.25 35.5 19.5 38.5 T28 38.5 T36.5 38.5 T45 38.5"/></svg>
+    <strong>归潮</strong><i>THE RETURNING TIDE</i>
+  </a>
+  <nav aria-label="页面"><a class="active" href="#top">放映</a><a href="#chapters">镜头索引</a><a href="#art">幕后</a></nav>
+</header>
+<main>
+  <div id="stage">
+    <video id="film" src="归潮 · HD.mp4" preload="metadata" playsinline poster="剧照/索引/放映封面.jpg" aria-label="《归潮》全片"></video>
+    <div class="cover" id="cover">
+      <div class="lock">
+        <div class="pre">科幻动画短片</div>
+        <h1><img src="三维工程/归潮 · 题字.svg" alt="归潮　THE RETURNING TIDE"></h1>
+        <button id="play"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1 15 9 2 17Z" fill="currentColor"/></svg>播放正片</button>
+      </div>
+    </div>
+    <div id="fallback" hidden><span>浏览器未能播放。请把影片和放映页保存在同一个文件夹，或直接打开以下文件。</span><a href="归潮 · HD.mp4">打开 HD 正片</a><a href="归潮 · 4K.mp4">打开 4K 正片</a></div>
+  </div>
+  <div class="controls">
+    <div class="inline" id="info"><span class="index" id="num">M00</span><span class="now" id="now">极夜</span><span class="sep"></span><span id="stamp">00:00 / 02:10</span></div>
+    <div class="inline">
+      <button id="prev" class="icon" title="上一镜" aria-label="上一镜"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 5V19M19 5 8 12l11 7Z"/></svg></button>
+      <button id="next" class="icon" title="下一镜" aria-label="下一镜"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19 5V19M5 5l11 7-11 7Z"/></svg></button>
+      <span class="sep"></span>
+      <label><span class="select" style="display:inline-block"><select id="sub" aria-label="选择字幕"><option value="0">无字幕</option><option value="1" selected>简体中文</option><option value="2">English</option></select></span></label>
+      <label><span>画质</span><span class="select" style="display:inline-block"><select id="quality" aria-label="画质"><option>HD</option><option>4K</option></select></span></label>
+      <button id="full" class="icon" title="全屏 (F)" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4H10M14 4h6v6M20 14v6H14M10 20H4v-6"/></svg></button>
+    </div>
+  </div>
+  <section class="pres">
+    <div><p>海走了一万年，铃还在等。</p><div class="tech"><span class="badge">4K</span>02′10″　·　2.35∶1　·　24 fps　·　普通话</div></div>
+    <a class="textlink" href="归潮 · 4K.mp4">打开 4K 正片 <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2 16 15 3M5 3h10v10"/></svg></a>
+  </section>
+  <section id="chapters">
+    <div class="heading"><h2>镜头索引<small>SCENES</small></h2><span>选择画面，从这一镜播放</span></div>
+    <div id="grid"></div>
+  </section>
+  <section id="art">
+    <div class="heading"><h2>一万年后的港口<small>ART DIRECTION</small></h2><a class="textlink" href="归潮 · 分镜手册.pdf" target="_blank">翻阅分镜手册 ↗</a></div>
+    <div class="strip">
+      <figure><a href="样片/美术概念 · 干港.png" target="_blank"><img loading="lazy" src="样片/美术概念 · 干港.png" alt="概念画，干涸的海床与星环下的浮标"></a><figcaption>概念画 · 干港 <small>ImageGen</small></figcaption></figure>
+      <figure><a href="剧照/M04 · 禁令.png" target="_blank"><img loading="lazy" src="剧照/索引/放映封面.jpg" alt="M04 正片镜头，浮标和锚链的三维渲染"></a><figcaption>正片 · 红浮标 <small>三维渲染，点击查看原图</small></figcaption></figure>
+    </div>
+    <div class="witness">
+      <div class="heading"><h2>同一个机位<small>BEFORE &amp; AFTER</small></h2><span>选择镜头，左右拖动对照</span></div>
+      <div id="modes" role="group" aria-label="选择对照画面">
+        <button data-id="0" aria-pressed="true">潮前潮后</button>
+        <button data-id="1" aria-pressed="false">星环</button>
+        <button data-id="4" aria-pressed="false">干港</button>
+        <button data-id="5" aria-pressed="false">铜铃</button>
+        <button data-id="7" aria-pressed="false">冰库</button>
+        <button data-id="15" aria-pressed="false">水冠</button>
+        <button data-id="19" aria-pressed="false">水下</button>
+        <button data-id="20" aria-pressed="false">风浪</button>
+      </div>
+      <figure id="tide">
+        <img loading="lazy" id="newport" src="剧照/索引/潮后.jpg" alt="潮后，海水托起浮标，灯塔下的栈桥半没在水中">
+        <img loading="lazy" id="oldport" src="剧照/索引/潮前.jpg" alt="相同机位的潮前，浮标沉在干裂的盐壳上">
+        <span class="handle" aria-hidden="true"></span>
+        <input type="range" id="divide" min="0" max="100" step="1" value="48" aria-label="对照同一机位的潮前与潮后，向右显示更多潮前画面">
+      </figure>
+      <div class="plateLinks"><a id="oldlink" target="_blank" href="剧照/同机位 · 潮前.png">潮前　4K ↗</a><button type="button" id="recenter">分界线居中</button><a id="newlink" target="_blank" href="剧照/同机位 · 潮后.png">潮后　4K ↗</a></div>
+    </div>
+    <p class="line" id="pairNote" aria-live="polite">同一条锚链，记录了海回来的过程。海床干裂时，它半埋在盐里。雨水浸过锈迹，海面抬高，链环一节一节离开地面。镜头潜入水下时，最后几串气泡正从链环间升起。</p>
+    <div class="inline" style="justify-content:flex-start;flex-wrap:wrap">
+      <a class="textlink" href="归潮 · 4K 中文字幕.mp4">带中文字幕的 4K 正片 ↗</a>
+      <a class="textlink" href="原声/配乐.wav">单听配乐 ↗</a>
+      <a class="textlink" href="原声/音效.wav">单听环境与音效 ↗</a>
+      <a class="textlink" href="制作说明.md">制作说明 ↗</a>
+      <a class="textlink" href="剧照/归潮 · 竖版海报.png" target="_blank">竖版海报 ↗</a>
+      <a class="textlink" href="剧照/归潮 · 横版海报.png" target="_blank">横版海报 ↗</a>
+    </div>
+  </section>
+</main>
+<footer>
+ <div class="inline"><span>《归潮》</span><span>中文旁白由 ElevenLabs 合成</span><a href="发布署名.txt">声音署名</a></div>
+ <a class="return" href="#top">回到放映区 ↑</a>
+</footer>
+<script>
+'use strict';
+const story={"shots": [{"id": "M00", "start": 0, "end": 9, "frame": 133, "name": "极夜", "shot": "行星边缘的第一线日光", "png": "M00 · 极夜.png"}, {"id": "M01", "start": 9, "end": 18, "frame": 359, "name": "星环", "shot": "保存一片海", "png": "M01 · 星环.png"}, {"id": "M02", "start": 18, "end": 22.5, "frame": 504, "name": "港口", "shot": "盐滩上的船", "png": "M02 · 港口.png"}, {"id": "M03", "start": 22.5, "end": 26, "frame": 580, "name": "链条", "shot": "被盐封住的锚链", "png": ""}, {"id": "M04", "start": 26, "end": 34, "frame": 645, "name": "禁令", "shot": "最后一座红浮标", "png": "M04 · 禁令.png"}, {"id": "M05", "start": 34, "end": 40, "frame": 886, "name": "寂静", "shot": "钟舌与锈斑", "png": "M05 · 寂静.png"}, {"id": "M06", "start": 40, "end": 48, "frame": 1064, "name": "冰库", "shot": "沿着星环穿行", "png": "M06 · 冰库.png"}, {"id": "M07", "start": 48, "end": 54.5, "frame": 1232, "name": "闸门", "shot": "冰库重启", "png": "M07 · 闸门.png"}, {"id": "M08", "start": 54.5, "end": 57.5, "frame": 1329, "name": "解锁", "shot": "保管期满", "png": ""}, {"id": "M09", "start": 57.5, "end": 62, "frame": 1431, "name": "释放", "shot": "海从闸门下坠", "png": "M09 · 释放.png"}, {"id": "M10", "start": 62, "end": 69, "frame": 1605, "name": "解体", "shot": "穿越大气层", "png": "M10 · 解体.png"}, {"id": "M11", "start": 69, "end": 72.5, "frame": 1720, "name": "火雨", "shot": "从天空归来的海", "png": "M11 · 火雨.png"}, {"id": "M12", "start": 72.5, "end": 76, "frame": 1789, "name": "仰望", "shot": "从锚地看火流星", "png": "M12 · 仰望.png"}, {"id": "M13", "start": 76, "end": 82, "frame": 1883, "name": "追随", "shot": "火光熄灭，冰晶融化", "png": "M13 · 追随.png"}, {"id": "M14", "start": 82, "end": 87, "frame": 2025, "name": "凝结", "shot": "雨滴里倒悬的铜铃", "png": "M14 · 凝结.png"}, {"id": "M15", "start": 87, "end": 91, "frame": 2117, "name": "第一滴", "shot": "水冠与涟漪", "png": "M15 · 第一滴.png"}, {"id": "M16", "start": 91, "end": 94.25, "frame": 2240, "name": "降雨", "shot": "雨水渗入盐缝和锚链", "png": ""}, {"id": "M17", "start": 94.25, "end": 97, "frame": 2269, "name": "风暴", "shot": "码头尽头的闪电", "png": "M17 · 风暴.png"}, {"id": "M18", "start": 97, "end": 101.5, "frame": 2422, "name": "涨潮", "shot": "港口苏醒", "png": "M18 · 涨潮.png"}, {"id": "M19", "start": 101.5, "end": 105, "frame": 2502, "name": "水下", "shot": "气泡沿锚链浮起", "png": "M19 · 水下.png"}, {"id": "M20", "start": 105, "end": 108.25, "frame": 2590, "name": "风浪", "shot": "离开沙床", "png": "M20 · 风浪.png"}, {"id": "M21", "start": 108.25, "end": 112, "frame": 2658, "name": "静默", "shot": "浪尖上的等待", "png": ""}, {"id": "M22", "start": 112, "end": 116.25, "frame": 2750, "name": "铃响", "shot": "第一束晨光", "png": "M22 · 铃响.png"}, {"id": "M23", "start": 116.25, "end": 120, "frame": 2871, "name": "海港", "shot": "盐原重回水面之下", "png": "M23 · 海港.png"}, {"id": "M24", "start": 120, "end": 130, "frame": 2916, "name": "归潮", "shot": "蓝色行星", "png": "M24 · 归潮.png"}], "sub": [[[21.125, 23.0, "港口最后一条规定"], [23.0, 25.0, "是不许摘掉那只铃铛"], [29.5, 33.0, "哪怕，潮水已经退去了一万年"], [41.25, 43.75, "为了躲过那场漫长的酷暑"], [43.75, 46.625, "我们把整片海送上了天空"], [49.375, 51.75, "约好了，等大地凉下来"], [51.75, 53.25, "就把它还给岸"], [110.5, 111.5, "听"]], [[21.1, 24.96, "The harbor had one last rule.\nNo one was to take down that bell."], [29.15, 33.01, "Even ten thousand years\nafter the tide went out."], [41.19, 46.68, "To escape the long, searing heat,\nwe sent the entire ocean into the sky."], [49.37, 53.29, "We promised the shore we'd bring it back\nwhen the land cooled."], [110.43, 111.35, "Listen."]]]};
+const $=id=>document.getElementById(id), video=$('film'), grid=$('grid'), sub=$('sub'), quality=$('quality');
+const pairText={
+  0:$('pairNote').textContent,
+  1:'最亮的冰带从画面左侧绕过来，在行星前掠过。顺着这条线向右看，行星的影子把冰带切出了一截暗弧。',
+  4:'浮标落在右侧，锚链埋进前景的盐壳。趁太阳还低，光从左边擦过海床，盐块之间的裂缝就慢慢显了出来。',
+  5:'铜铃边缘有几圈很浅的车纹，铜绿沿着凹槽长开。正中的太阳和两道潮纹，在冰库的闸门上还会出现一次。',
+  7:'从冰块的缝隙望进去，闸门的辐条正对着镜头。外圈依然沉在冷光里，暖色的灯一路亮到了中心。',
+  15:'一滴雨刚刚砸在红漆上。薄薄的水膜向外翻，小水珠从边沿甩出去。隔着透明的水冠，浮标的红色又折了回来。',
+  19:'镜头沉到锚链下面。船底一样的弧面挡住了天光，水面的波纹和一串串气泡，勾出了浮标离开海床的距离。',
+  20:'远处的灯塔还在原来的地方。近处的浮标随海浪歪向一边，底沿刚刚溅起一道白沫。'
+};
+let labels=['潮前','潮后'],pairTicket=0;
+const compare=()=>{
+  const v=Number($('divide').value);
+  $('tide').style.setProperty('--divide',v+'%');
+  $('divide').setAttribute('aria-valuetext',labels[0]+' '+v+'%，'+labels[1]+' '+(100-v)+'%');
+};
+$('divide').oninput=compare;
+$('recenter').onclick=()=>{$('divide').value=50;compare()};
+compare();
+const modes=Array.from($('modes').querySelectorAll('button'));
+modes.forEach(button=>button.onclick=async()=>{
+  const ticket=++pairTicket,j=Number(button.dataset.id),row=story.shots[j],tag=row.id.slice(1),label=button.textContent;
+  const src=j?['剧照/索引/Clay'+tag+'.png','剧照/索引/Finish'+tag+'.jpg']:['剧照/索引/潮前.jpg','剧照/索引/潮后.jpg'];
+  const href=j?[src[0],'剧照/'+row.png]:['剧照/同机位 · 潮前.png','剧照/同机位 · 潮后.png'];
+  const caption=j?['Blender 灰模','正片　4K']:['潮前　4K','潮后　4K'];
+  const alt=j?[label+'，Blender 灰模',label+'，'+row.shot]:['相同机位的潮前，浮标沉在干裂的盐壳上','潮后，海水托起浮标，灯塔下的栈桥半没在水中'];
+  $('tide').setAttribute('aria-busy','true');
+  try {
+    await Promise.all(src.map(url=>new Promise((resolve,reject)=>{
+      const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url;
+    })));
+  } catch(e) {
+    if(ticket===pairTicket){$('pairNote').textContent='画面没有载入，请检查剧照目录是否完整。';$('tide').removeAttribute('aria-busy')}
+    return;
+  }
+  if(ticket!==pairTicket)return;
+  modes.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  ['old','new'].forEach((part,k)=>{
+    const im=$(part+'port'),link=$(part+'link');
+    im.src=src[k];im.alt=alt[k];link.href=href[k];link.textContent=caption[k]+' ↗';
+  });
+  labels=j?['灰模','正片']:['潮前','潮后'];
+  $('pairNote').textContent=(j?row.id+'　·　第 '+(row.frame+1)+' 帧　':'')+pairText[j];
+  $('divide').setAttribute('aria-label',label+'，向右显示更多'+labels[0]+'，向左显示更多'+labels[1]);
+  $('divide').value=50;compare();
+  $('tide').removeAttribute('aria-busy');
+});
+const tickNav=()=>{
+  const chosen=$('art').getBoundingClientRect().top<innerHeight*.42?'#art':$('chapters').getBoundingClientRect().top<innerHeight*.42?'#chapters':'#top';
+  document.querySelectorAll('nav a').forEach(el=>el.classList.toggle('active',el.getAttribute('href')===chosen));
+};
+window.addEventListener('scroll',tickNav,{passive:true});tickNav();
+const pad=n=>String(n).padStart(2,'0'), time=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
+let current=-1, added=[], started=false, switching=false, pending=null;
+const cues=()=>{
+  if(!window.VTTCue)return;
+  if(added.length===2&&added.every(t=>Array.from(video.textTracks).includes(t))){setLanguage();return;}
+  for(const tr of video.textTracks)tr.mode='disabled';
+  added=[];
+  story.sub.forEach((script,j)=>{
+    const lang=['zh-Hans','en'][j];
+    const track=video.addTextTrack('subtitles',['简体中文','English'][j],lang);
+    track.mode='hidden';
+    for(const [a,b,str] of script){
+      const cue=new VTTCue(a,b,str);cue.line=-1;cue.align="center";
+      track.addCue(cue);
+    }
+    track.mode='disabled';added.push(track);
+  });
+  setLanguage();
+};
+function setLanguage(){
+  const pick=Number(sub.value)-1;
+  for(const track of video.textTracks)track.mode=track===added[pick]?'showing':'disabled';
+}
+function update(){
+  if(switching)return;
+  const t=video.currentTime||0;
+  const i=story.shots.reduce((m,s,j)=>t+.0001>=s.start?j:m,0);
+  $('stamp').textContent=time(t)+' / 02:10';
+  if(i!==current){
+    if(current>=0){grid.children[current].classList.remove('on');grid.children[current].firstChild.removeAttribute('aria-current')}
+    current=i;const row=story.shots[i];
+    $('num').textContent=row.id;$('now').textContent=row.name;
+    grid.children[i].classList.add('on');grid.children[i].firstChild.setAttribute('aria-current','true');
+  }
+}
+function start(){
+  started=true;
+  video.controls=true;$('cover').hidden=true;
+  video.play().catch(err=>{if(err.name==='NotSupportedError')$('fallback').hidden=false});
+}
+function jump(i){
+  const row=story.shots[Math.max(0,Math.min(story.shots.length-1,i))];
+  if(switching){pending={t:row.start,play:true}}
+  else {video.currentTime=row.start;update();start()}
+  if(!document.fullscreenElement)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+for(const [i,s] of story.shots.entries()){
+  const card=document.createElement('div');
+  card.className='shot';
+  const action=document.createElement('button');
+  action.className='jump';action.setAttribute('aria-label','从'+time(s.start)+'起播放'+s.shot);
+  action.title=s.shot;
+  action.innerHTML='<span class="still"><img loading="lazy" alt="'+s.shot+'" src="剧照/索引/'+s.id+'.jpg"></span><span class="time">'+time(s.start)+'</span>';
+  action.addEventListener('click',()=>jump(i));card.append(action);
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML='<span class="num">'+s.id+'</span><span class="name">'+s.name+'</span>';
+  if(s.png){
+    const a=document.createElement('a');
+    a.href='剧照/'+s.png;a.target='_blank';a.className='photo';a.textContent='4K ↗';a.title='查看 16 位剧照';
+    a.setAttribute('aria-label','查看'+s.shot+'的 4K 剧照');row.append(a);
+  }
+  card.append(row);grid.append(card);
+}
+
+$('play').onclick=start;
+$('prev').onclick=()=>jump(current-1);
+$('next').onclick=()=>jump(current+1);
+$('full').onclick=()=>{
+  if(!started)start();
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(video.requestFullscreen)video.requestFullscreen().catch(()=>{});
+  else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+};
+sub.onchange=setLanguage;
+quality.onchange=()=>{
+  if(!pending)pending={t:video.currentTime,play:!video.paused};
+  switching=true;video.pause();
+  $('fallback').hidden=true;
+  video.src='归潮 · '+quality.value+'.mp4';
+  video.load();
+};
+video.addEventListener('loadedmetadata',()=>{
+  cues();
+  if(!pending)return;
+  const request=pending;pending=null;switching=false;
+  if(request.t>0)video.currentTime=Math.min(request.t,video.duration);
+  update();
+  if(request.play)start();
+});
+video.addEventListener('error',()=>{switching=false;pending=null;$('fallback').hidden=false});
+video.addEventListener('playing',()=>{started=true;$('cover').hidden=true;video.controls=true;setLanguage()});
+video.addEventListener('ended',()=>{video.controls=false;$('cover').hidden=false;started=false;video.currentTime=0;update()});
+video.addEventListener('timeupdate',update);
+video.addEventListener('seeked',update);
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('a,button,select,video,input'))return;
+  const key=e.key.toLowerCase();
+  if(key===' '){e.preventDefault();video.paused?start():video.pause()}
+  if(key==='arrowright'||key==='arrowleft'){
+    e.preventDefault();video.currentTime=Math.max(0,Math.min(130,video.currentTime+(key==='arrowright'?5:-5)));if(!started)start()
+  }
+  if(key==='f')$('full').click();
+  if(key==='m')video.muted=!video.muted;
+  if(key==='c'){sub.selectedIndex=(sub.selectedIndex+1)%3;setLanguage()}
+});
+update();
+if(video.readyState>=1)cues();
+if(innerWidth*(window.devicePixelRatio||1)>1920 && innerWidth>=900 && video.canPlayType('video/mp4; codecs="avc1.640033"')){
+  quality.value='4K';
+  quality.onchange();
+}
+</script>
+</body>
+</html>

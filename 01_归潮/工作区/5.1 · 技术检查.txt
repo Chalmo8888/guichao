@@ -1,0 +1,27 @@
+Discrete 5.1 WAV, 48 kHz 24-bit. 6,240,000 samples per channel.
+FL FR FC LFE BL BR
+Loudness report
+
+  Integrated loudness:
+    I:         -20.4 LUFS
+    Threshold: -30.9 LUFS
+
+  Loudness range:
+    LRA:         9.0 LU
+    Threshold: -40.8 LUFS
+    LRA low:   -26.2 LUFS
+    LRA high:  -17.3 LUFS
+
+  True peak:
+    Peak:       -2.1 dBFS
+[out#0/null @ 0000021557d31a40] video:0KiB audio:73125KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:02:10.00 bitrate=N/A speed=51.5x    
+
+RMS dBFS [-26.28 -25.29 -26.32 -51.99 -30.44 -31.11]
+Correlation
+[[ 1.     0.611  0.034  0.034 -0.06  -0.052]
+ [ 0.611  1.     0.033  0.025 -0.085 -0.038]
+ [ 0.034  0.033  1.     0.004 -0.003  0.001]
+ [ 0.034  0.025  0.004  1.     0.067 -0.116]
+ [-0.06  -0.085 -0.003  0.067  1.     0.07 ]
+ [-0.052 -0.038  0.001 -0.116  0.07   1.   ]]

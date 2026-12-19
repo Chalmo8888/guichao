@@ -1,0 +1,8 @@
+3840 x 1632 at 24 fps. 142 s with 3408 consecutive presentation timestamps.
+H.264 SHA-256 on all video access units. Matches 120 harbour + 168 credits + 3120 original subtitled frames.
+Stereo AAC, 48000 Hz. Loudness -16.2 LUFS. True peak -1.5 dBTP.
+Timing against the PCM master at 14 events, minimum zero-lag correlation 0.999812
+Oculus Audio Pack attribution retained in MP4 metadata.
+Full decode: 3408 frames, no unexpected black frames. Two card masks and both fade curves verified.
+Intentional pure black holds at the expected 5, 8.5 and 12 s joins.
+SHA-256 a7a5533a2970979838ab1022c97e077ba00e5beeabd14b007a49b17484053045

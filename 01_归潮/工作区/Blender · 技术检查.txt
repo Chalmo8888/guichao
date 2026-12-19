@@ -1,0 +1,5 @@
+Edit reloaded • 25 movies and 4 stereo tracks, relative paths, 25 markers, correct bounds and mute states
+Cycles setup • 29 materials, 15 packed maps
+Layout reloaded • 421 objects, 53 unique meshes, 475 shape keys
+Camera and visible geometry verified at 75 frames • maximum matrix / lens error 0.000001796
+Test outputs • 4 edit frames + 5 workbench frames

@@ -1,0 +1,22 @@
+3120 frames decoded at 3840 x 1632, 24 fps, 130.000 s
+PTS max error 0.000000000 s
+dark at []
+still at []
+median frame difference 2.320
+largest intra-shot changes at [94.583 94.417 94.292 56.083 56.042 56.    56.125 55.958 56.167 55.917
+ 56.208 55.875]
+Master mix sample-for-sample match SHA256=01c52a5e461ce74ac337fd53a5af7820a150cad039acbede6b55af799484280b
+5.1 sample-for-sample match SHA256=eab6a410c3d81d86f7ba804dce78d2f79f60a6a262bf963a1eb7e05893ecff86
+Embedded captions selectable, both disabled by default
+Chinese and English subtitle timing and text verified
+SHA256 6f967b2413920bdf3088ddeff3ee02b1abfe78cb6a9af0195ae23932761fd2a4
+Duration: 00:02:10.00, start: 0.000000, bitrate: 520922 kb/s
+Stream #0:0[0x1]: Video: prores (HQ) (apch / 0x68637061), yuv422p10le(bt709, progressive), 3840x1632, 511702 kb/s, 24 fps, 24 tbr, 24k tbn (default)
+Stream #0:1[0x2](zho): Audio: pcm_s24le (in24 / 0x34326E69), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s (default)
+Stream #0:2[0x3](zho): Audio: pcm_s24le (in24 / 0x34326E69), 48000 Hz, 5.1, s32 (24 bit), 6912 kb/s
+Stream #0:3[0x4](zho): Subtitle: mov_text (text / 0x74786574), 0 kb/s
+Stream #0:4[0x5](eng): Subtitle: mov_text (text / 0x74786574), 0 kb/s
+Stream #0:1 -> #0:0 (pcm_s24le (native) -> pcm_s16le (native))
+Stream #0:0(zho): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+I:         -16.0 LUFS
+Peak:       -1.6 dBFS

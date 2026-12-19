@@ -1,0 +1,6 @@
+﻿《归潮》  /  THE RETURNING TIDE
+
+中文旁白由 ElevenLabs 合成，使用 Pangge – Chinese Narrator 声线。
+使用了 Oculus Audio Pack 01 的音效。公开发布时请保留以下署名和链接。
+
+"Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0. Files renamed to the UCS naming convention; OGG previews transcoded from the original WAVs. Selected effects edited, repitched, filtered and mixed into this film. https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,25 @@
+3120 frames decoded at 3840 x 1632, 24 fps, 130.000 s
+PTS max error 0.000333333 s
+dark at []
+still at []
+median frame difference 2.313
+largest intra-shot changes at [94.583 94.417 94.292 56.083 56.042 56.    56.125 55.958 56.167 55.917
+ 56.208 55.875]
+混音.wav SHA256=01c52a5e461ce74ac337fd53a5af7820a150cad039acbede6b55af799484280b
+环绕声 5.1.wav SHA256=eab6a410c3d81d86f7ba804dce78d2f79f60a6a262bf963a1eb7e05893ecff86
+25 named chapters, cover and dual 24-bit FLAC mixes verified
+25 chapter starts coincide with keyframes. Cover matches original SHA256=b329224b17d163ac3e49308a26a70b20b8893627a3e2c53ef1cd56a57bf761dd
+Embedded captions selectable, both disabled by default
+Chinese and English subtitle timing and text verified
+SHA256 60be29356570aa571d8daca2720f5e210e9d3c4ec5401b8281baf6a58631f4fc
+Duration: 00:02:10.00, start: 0.000000, bitrate: 22906 kb/s
+Stream #0:0: Video: hevc (Main 10), yuv420p10le(tv, bt709, progressive), 3840x1632 [SAR 1:1 DAR 40:17], 24 fps, 24 tbr, 1k tbn (default)
+Stream #0:1(zho): Audio: flac, 48000 Hz, stereo, s32 (24 bit) (default)
+Stream #0:2(zho): Audio: flac, 48000 Hz, 5.1, s32 (24 bit)
+Stream #0:3(zho): Subtitle: subrip (srt)
+Stream #0:4(eng): Subtitle: subrip (srt)
+Stream #0:5: Video: mjpeg (Baseline), yuvj444p(pc, bt470bg/unknown/unknown), 967x1450 [SAR 1:1 DAR 967:1450], 90k tbr, 90k tbn (attached pic)
+Stream #0:1 -> #0:0 (flac (native) -> pcm_s16le (native))
+Stream #0:0(zho): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+I:         -16.0 LUFS
+Peak:       -1.6 dBFS

@@ -1,0 +1,12 @@
+Starting local file test
+Browser ready
+Page loaded 归潮 · 放映室 file:///E:/%E5%8A%A8%E7%94%BB%E7%89%87/01_%E5%BD%92%E6%BD%AE/%E5%BD%92%E6%BD%AE%20%C2%B7%20HD.mp4 []
+归潮 · 放映室 [130, 1920, 816, 4, 2]
+Chinese [['港口最后一条规定']]
+English [['The harbor had one last rule.\nNo one was to take down that bell.']]
+Tide comparison, pointer, keyboard, reset and mobile alignment passed.
+Blender clay and finish pairs passed. Seven shots, local links, rapid changes and tide reset checked.
+Links 41
+All local links available.
+Large monitor automatic 4K passed.
+Playback, resolution changes, end state, seeks and subtitles OK.
